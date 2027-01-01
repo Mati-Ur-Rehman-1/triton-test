@@ -28,6 +28,15 @@ class FakeClient:
         return np.repeat(self.scores[None, :], n, axis=0), 12.3
 
 
+def test_swagger_spec():
+    client = app_module.app.test_client()
+    j = client.get("/swagger.json").get_json()
+    assert j.get("openapi") == "3.0.3"
+    assert "swagger" not in j
+    assert "/predict" in j["paths"]
+    assert "/predict/batch" in j["paths"]
+
+
 def test_health():
     client = app_module.app.test_client()
     r = client.get("/health")

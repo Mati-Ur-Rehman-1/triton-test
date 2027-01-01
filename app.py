@@ -9,6 +9,7 @@ from triton_client import TritonClient, TritonError
 
 app = Flask(__name__)
 app.config["MAX_CONTENT_LENGTH"] = Config.MAX_UPLOAD_MB * 1024 * 1024
+app.config["SWAGGER"] = {"openapi": "3.0.3"}
 
 swagger_config = {
     "headers": [],
@@ -25,7 +26,6 @@ swagger_config = {
     "specs_route": "/apidocs/",
 }
 swagger_template = {
-    "openapi": "3.0.3",
     "info": {
         "title": "SMOGY AI Image Detector API",
         "description": (
