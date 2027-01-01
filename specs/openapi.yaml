@@ -1,0 +1,108 @@
+openapi: 3.0.3
+info:
+  title: SMOGY AI Image Detector API
+  version: "1.0.0"
+  description: |
+    Classifies images as AI-generated ("artificial") or human-made ("human")
+    using Smogy/SMOGY-Ai-images-detector (Swin) served by Triton (ONNX Runtime, CPU).
+    License: cc-by-nc-4.0 (non-commercial demo).
+servers:
+  - url: /
+paths:
+  /health:
+    get:
+      tags: [Health]
+      summary: Liveness
+      responses:
+        "200":
+          description: OK
+  /ready:
+    get:
+      tags: [Health]
+      summary: Readiness (model loaded)
+      responses:
+        "200":
+          description: Ready
+        "503":
+          description: Not ready
+  /predict:
+    post:
+      tags: [Prediction]
+      summary: Classify one image
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required: [file]
+              properties:
+                file:
+                  type: string
+                  format: binary
+      responses:
+        "200":
+          description: Prediction
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Prediction'
+        "400": { description: Bad request }
+        "503": { description: Model not ready }
+  /predict/batch:
+    post:
+      tags: [Prediction]
+      summary: Classify multiple images (batched)
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required: [files]
+              properties:
+                files:
+                  type: array
+                  items:
+                    type: string
+                    format: binary
+      responses:
+        "200":
+          description: Batch prediction
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BatchPrediction'
+        "400": { description: Bad request }
+        "413": { description: Batch too large }
+        "503": { description: Model not ready }
+components:
+  schemas:
+    Prediction:
+      type: object
+      properties:
+        label: { type: string, enum: [artificial, human] }
+        confidence: { type: number, format: float }
+        scores:
+          type: object
+          properties:
+            artificial: { type: number }
+            human: { type: number }
+        model: { type: string }
+        inference_ms: { type: number }
+    BatchPrediction:
+      type: object
+      properties:
+        count: { type: integer }
+        total_ms: { type: number }
+        inference_ms: { type: number }
+        results:
+          type: array
+          items:
+            type: object
+            properties:
+              index: { type: integer }
+              filename: { type: string }
+              label: { type: string }
+              confidence: { type: number }
+              scores: { type: object }

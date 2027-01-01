@@ -1,0 +1,9 @@
+Flask>=3.0,<4
+flasgger==0.9.7.1
+gunicorn>=22,<28
+Pillow>=10,<14
+numpy>=1.26,<3
+requests>=2.31,<3
+huggingface-hub>=0.30,<3
+onnx>=1.17
+pytest>=8

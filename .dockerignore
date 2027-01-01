@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.env
+.venv/
+venv/
+models/
+*.onnx
+*.safetensors
+.pytest_cache/
+.mypy_cache/
+.git/
+tests/
+*.md
