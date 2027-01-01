@@ -152,9 +152,9 @@ def main():
     parser.add_argument("--filename", default=env("HF_MODEL_FILE", "onnx/model.onnx"))
     parser.add_argument("--token", default=env("HF_TOKEN") or env("HUGGINGFACE_HUB_TOKEN"))
     parser.add_argument("--cache-dir", default=env("HF_CACHE_DIR"))
-    parser.add_argument("--max-batch-size", type=int, default=int(env("MAX_BATCH_SIZE", "16")))
-    parser.add_argument("--preferred-batch", default=env("TRITON_PREFERRED_BATCH", "4,8"))
-    parser.add_argument("--max-queue-delay-us", type=int, default=int(env("TRITON_MAX_QUEUE_DELAY_US", "200")))
+    parser.add_argument("--max-batch-size", type=int, default=int(env("MAX_BATCH_SIZE", "8")))
+    parser.add_argument("--preferred-batch", default=env("TRITON_PREFERRED_BATCH", ""))
+    parser.add_argument("--max-queue-delay-us", type=int, default=int(env("TRITON_MAX_QUEUE_DELAY_US", "50000")))
     args = parser.parse_args()
 
     model_root = Path(args.model_dir) / args.model_name

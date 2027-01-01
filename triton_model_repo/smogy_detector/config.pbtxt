@@ -1,10 +1,9 @@
 name: "smogy_detector"
 backend: "onnxruntime"
-max_batch_size: 16
+max_batch_size: 8
 
 dynamic_batching {
-    preferred_batch_size: [4, 8]
-    max_queue_delay_microseconds: 200
+    max_queue_delay_microseconds: 50000
     preserve_ordering: true
 }
 

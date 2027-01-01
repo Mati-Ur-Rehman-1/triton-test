@@ -18,10 +18,10 @@ class Config:
     TRITON_READY_TIMEOUT = int(os.getenv("TRITON_READY_TIMEOUT", "300"))
 
     # Batching / limits
-    MAX_BATCH_SIZE = int(os.getenv("MAX_BATCH_SIZE", "16"))
-    TRITON_PREFERRED_BATCH = os.getenv("TRITON_PREFERRED_BATCH", "4,8")
-    TRITON_MAX_QUEUE_DELAY_US = int(os.getenv("TRITON_MAX_QUEUE_DELAY_US", "200"))
-    MAX_UPLOAD_MB = int(os.getenv("MAX_UPLOAD_MB", "10"))
+    MAX_BATCH_SIZE = int(os.getenv("MAX_BATCH_SIZE", "8"))
+    TRITON_PREFERRED_BATCH = os.getenv("TRITON_PREFERRED_BATCH", "")
+    TRITON_MAX_QUEUE_DELAY_US = int(os.getenv("TRITON_MAX_QUEUE_DELAY_US", "50000"))
+    MAX_UPLOAD_MB = int(os.getenv("MAX_UPLOAD_MB", "30"))
 
     # Server
     APP_HOST = os.getenv("APP_HOST", "0.0.0.0")

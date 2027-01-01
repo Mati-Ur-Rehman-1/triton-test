@@ -30,5 +30,12 @@ def test_inspect_and_write_config(tmp_path):
     text = cfg_path.read_text(encoding="utf-8")
     assert 'backend: "onnxruntime"' in text
     assert "max_batch_size: 16" in text
+    assert "preferred_batch_size:" in text
     assert "dynamic_batching" in text
     assert "kind: KIND_CPU" in text
+
+    write_config(cfg_path, "smogy_detector", 8, info, "", 50000)
+    text = cfg_path.read_text(encoding="utf-8")
+    assert "max_batch_size: 8" in text
+    assert "preferred_batch_size:" not in text
+    assert "max_queue_delay_microseconds: 50000" in text
